@@ -1,15 +1,23 @@
 @import "tailwindcss";
 
+/* Surface tokens */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #111111;
 }
 
+/* Tailwind v4 inline theme */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand-100: #ecebe6;
+  --color-brand-500: #8f7b5a;
+  --color-brand-700: #5c4e39;
+  --color-brand-900: #2a241b;
+
+  --color-ink: #111111;
+  --color-ink-muted: #475467;
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-newsreader);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,8 +27,14 @@
   }
 }
 
+html, body { height: 100%; }
+
+/* IMPORTANT: use background-color (not background) so we don't wipe out background-image */
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
+
+/* helpers */
+.prose .lead { font-size: 1.125rem; color: var(--color-ink-muted); }

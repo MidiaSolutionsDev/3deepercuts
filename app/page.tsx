@@ -1,103 +1,74 @@
-import Image from "next/image";
+import SubscribeBar from "@/components/SubscribeBar"
+import { getAllWritings, getAllEpisodes } from "@/lib/content"
 
-export default function Home() {
+export default async function Home() {
+  const writings = (await getAllWritings().catch(() => [])) ?? []
+  const episodes = (typeof getAllEpisodes === "function" ? getAllEpisodes() : []).slice(0, 2)
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <>
+      {/* Intro white card: left column */}
+      <section className="relative mx-auto max-w-6xl px-4 py-16 md:py-20">
+        <div className="w-full md:w-1/2 lg:w-2/5 max-w-[560px] rounded bg-white p-8 md:p-10 shadow-md text-black">
+          <h1 className="font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-tight">
+  3DEEPERCUTS
+</h1>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+
+          <div className="mt-6 space-y-4 text-[15px] leading-7">
+            <p><em>“Running toward the sound of chaos.”</em></p>
+            <p>The male feminist who supports male menstruation</p>
+            <p>Stories from the trenches of non-binary nature</p>
+            <p>Helping you WIN in the trenches of medicine.</p>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
-  );
+      </section>
+
+      {/* Content cards */}
+      <section className="relative mx-auto max-w-6xl px-4 pb-16">
+        <div className="grid gap-6 md:grid-cols-3">
+          <section className="space-y-6 md:col-span-2">
+            <div className="rounded-2xl border border-brand-100/60 bg-white/90 p-6 shadow text-black">
+              <h2 className="font-display text-2xl">Latest Writings</h2>
+              {writings.length === 0 ? (
+                <p className="mt-3 text-ink-muted">No writings yet.</p>
+              ) : (
+                <ul className="mt-3 list-disc pl-5">
+                  {writings.slice(0, 3).map((w) => (
+                    <li key={w.slug}>
+                      <a href={`/writings/${w.slug}`} className="underline">
+                        {w.title}
+                      </a>
+                      {w.dek && <span className="text-ink-muted"> — {w.dek}</span>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            <div className="rounded-2xl border border-brand-100/60 bg-white/90 p-6 shadow text-black">
+              <h2 className="font-display text-2xl">Latest Podcast Episodes</h2>
+              {episodes.length === 0 ? (
+                <p className="mt-3 text-ink-muted">No episodes yet.</p>
+              ) : (
+                <ul className="mt-3 list-disc pl-5">
+                  {episodes.map((ep) => (
+                    <li key={ep.slug}>
+                      <a href={`/podcast/${ep.slug}`} className="underline">
+                        {ep.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </section>
+
+          <aside className="space-y-6">
+            <SubscribeBar />
+          </aside>
+        </div>
+      </section>
+    </>
+  )
 }
